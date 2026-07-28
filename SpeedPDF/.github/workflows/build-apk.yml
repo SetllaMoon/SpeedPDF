@@ -1,0 +1,38 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      # The wrapper JAR is a binary and isn't committed, so generate it here.
+      - name: Generate Gradle wrapper
+        run: gradle wrapper --gradle-version 8.7
+
+      - name: Build debug + release APKs
+        run: ./gradlew assembleDebug assembleRelease --stacktrace
+
+      - name: Show outputs
+        run: find app/build/outputs/apk -name '*.apk' -exec ls -lh {} +
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpeedPDF-apk
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error

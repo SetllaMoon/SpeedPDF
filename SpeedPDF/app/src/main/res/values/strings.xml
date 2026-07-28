@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">SpeedPDF</string>
+    <string name="open_pdf">Open PDF</string>
+    <string name="search_hint">Find in document</string>
+    <string name="prev_match">Previous match</string>
+    <string name="next_match">Next match</string>
+    <string name="close_search">Close search</string>
+    <string name="empty_state">Open a PDF to start reading</string>
+    <string name="no_text_layer">No text layer (scanned PDF)</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <color name="bg">#FF0E0E10</color>
+    <color name="surface">#FF1A1A1F</color>
+    <color name="surface_high">#FF26262E</color>
+    <color name="on_surface">#FFEDEDF2</color>
+    <color name="on_surface_dim">#FF9A9AA8</color>
+    <color name="accent">#FF4C8DFF</color>
+    <color name="page_bg">#FFFFFFFF</color>
+    <color name="highlight">#59FFD54F</color>
+    <color name="highlight_active">#A6FF7A1A</color>
+</resources>
